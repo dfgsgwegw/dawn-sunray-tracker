@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import backgroundImage from "@assets/1500x500 (1)_1759557211387.jpeg";
+import backgroundImage from "@assets/1500x500 (1)_1759557866940.jpeg";
 
 interface HeroSectionProps {
   searchValue: string;
