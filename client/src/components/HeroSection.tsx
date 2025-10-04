@@ -14,7 +14,7 @@ export default function HeroSection({ searchValue, onSearchChange }: HeroSection
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background" />
       
       <div className="relative z-10 w-full max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-20 text-center">
         <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white font-[family-name:var(--font-display)]">
