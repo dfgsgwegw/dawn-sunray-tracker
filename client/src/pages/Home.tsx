@@ -5,6 +5,7 @@ import TierCard from "@/components/TierCard";
 import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
+import SearchResult from "@/components/SearchResult";
 import { holders } from "@/data/leaderboardData";
 
 function getTier(sunrays: number): string {
@@ -55,11 +56,41 @@ export default function Home() {
     return holdersWithTiers.slice(0, 3);
   }, [holdersWithTiers]);
 
+  const searchedUser = useMemo(() => {
+    if (!searchValue.trim()) return null;
+    const exactMatch = holders.find(h => 
+      h.username.toLowerCase() === searchValue.toLowerCase().trim()
+    );
+    if (exactMatch) {
+      const rank = holders.findIndex(h => h.username === exactMatch.username) + 1;
+      return {
+        ...exactMatch,
+        tier: getTier(exactMatch.sunrays),
+        rank
+      };
+    }
+    return null;
+  }, [searchValue]);
+
   return (
     <div className="min-h-screen bg-background">
       <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
+        {searchedUser && (
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold mb-4 text-center font-[family-name:var(--font-display)]">
+              Search Result
+            </h2>
+            <SearchResult 
+              username={searchedUser.username}
+              sunrays={searchedUser.sunrays}
+              tier={searchedUser.tier}
+              rank={searchedUser.rank}
+            />
+          </div>
+        )}
+        
         <StatsCards stats={stats} />
 
         <div className="mt-12 md:mt-20">
