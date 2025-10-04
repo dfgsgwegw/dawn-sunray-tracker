@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import backgroundImage from "@assets/1500x500 (1)_1759557866940.jpeg";
+import backgroundImage from "@assets/1500x500 (1)_1759559084957.jpeg";
 
 interface HeroSectionProps {
   searchValue: string;
@@ -14,11 +14,11 @@ export default function HeroSection({ searchValue, onSearchChange }: HeroSection
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${backgroundImage})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-background/80" />
       
       <div className="relative z-10 w-full max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-20 text-center">
         <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white font-[family-name:var(--font-display)]">
-          Sunray Achievement Tracker
+          DAWN Sunray Tracker
         </h1>
         <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
           Track your journey from Trailblazer to Luminary. Search by Discord username and discover your tier level.

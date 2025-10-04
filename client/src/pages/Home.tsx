@@ -5,45 +5,7 @@ import TierCard from "@/components/TierCard";
 import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
-
-//todo: remove mock functionality - replace with real Google Sheets data
-const mockHolders = [
-  { username: "Spiritual9", sunrays: 24 },
-  { username: "droga2716", sunrays: 22 },
-  { username: "teja0974", sunrays: 18 },
-  { username: "topg_1818", sunrays: 17 },
-  { username: "mango_00_00_", sunrays: 17 },
-  { username: "JohanRT", sunrays: 16 },
-  { username: "Floooooht / oooooooooooooooooooohhh", sunrays: 15 },
-  { username: "saubhagya", sunrays: 12 },
-  { username: "bugfixcity_", sunrays: 11 },
-  { username: "cryptoshark2222", sunrays: 11 },
-  { username: "m_mesrega", sunrays: 10 },
-  { username: "poolbody", sunrays: 10 },
-  { username: "0xmouse69", sunrays: 10 },
-  { username: "Bihidename", sunrays: 9 },
-  { username: "SaraE / sara99n", sunrays: 9 },
-  { username: "Veeekthorr", sunrays: 9 },
-  { username: "aleksandr.ks", sunrays: 8 },
-  { username: "tello1538", sunrays: 8 },
-  { username: "lazylads.", sunrays: 7 },
-  { username: "lauda0240", sunrays: 7 },
-  { username: "lawal18", sunrays: 6 },
-  { username: "omdel", sunrays: 6 },
-  { username: "Hammad", sunrays: 5 },
-  { username: "0xrbxyz", sunrays: 5 },
-  { username: "maxii___", sunrays: 5 },
-  { username: "Yacuk98", sunrays: 5 },
-  { username: "Taajudeen", sunrays: 4 },
-  { username: "0xbangs", sunrays: 4 },
-  { username: "grae1895", sunrays: 4 },
-  { username: "Crytanz", sunrays: 3 },
-  { username: "xuanxuan8833", sunrays: 3 },
-  { username: "venom09798", sunrays: 2 },
-  { username: "Perez", sunrays: 2 },
-  { username: "Franvi", sunrays: 1 },
-  { username: "gemzkie03", sunrays: 1 },
-];
+import { holders } from "@/data/leaderboardData";
 
 function getTier(sunrays: number): string {
   if (sunrays >= 20) return "Luminary";
@@ -57,7 +19,7 @@ export default function Home() {
   const [searchValue, setSearchValue] = useState("");
 
   const filteredHolders = useMemo(() => {
-    return mockHolders.filter(holder =>
+    return holders.filter(holder =>
       holder.username.toLowerCase().includes(searchValue.toLowerCase())
     );
   }, [searchValue]);
