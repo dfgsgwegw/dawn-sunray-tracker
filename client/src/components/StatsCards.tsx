@@ -1,0 +1,49 @@
+import { Card } from "@/components/ui/card";
+import { Sun } from "lucide-react";
+
+interface TierStats {
+  luminary: number;
+  architect: number;
+  beacon: number;
+  trailblazer: number;
+  newcomer: number;
+}
+
+interface StatsCardsProps {
+  stats: TierStats;
+}
+
+export default function StatsCards({ stats }: StatsCardsProps) {
+  const tiers = [
+    { name: "Luminary", count: stats.luminary, color: "tier-luminary", requirement: "20+ Sunrays", gradient: "tier-luminary-gradient" },
+    { name: "Architect", count: stats.architect, color: "tier-architect", requirement: "15+ Sunrays", gradient: "tier-architect-gradient" },
+    { name: "Beacon", count: stats.beacon, color: "tier-beacon", requirement: "10+ Sunrays", gradient: "tier-beacon-gradient" },
+    { name: "Trailblazer", count: stats.trailblazer, color: "tier-trailblazer", requirement: "5+ Sunrays", gradient: "tier-trailblazer-gradient" },
+    { name: "Newcomer", count: stats.newcomer, color: "tier-newcomer", requirement: "1-4 Sunrays", gradient: "tier-newcomer-gradient" },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
+      {tiers.map((tier) => (
+        <Card 
+          key={tier.name} 
+          className="p-6 hover-elevate"
+          data-testid={`card-tier-${tier.name.toLowerCase()}`}
+        >
+          <div className="flex flex-col gap-3">
+            <div className={`w-12 h-12 rounded-full ${tier.gradient} flex items-center justify-center`}>
+              <Sun className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold mb-1" data-testid={`text-count-${tier.name.toLowerCase()}`}>
+                {tier.count}
+              </h3>
+              <p className="text-sm font-semibold mb-1">{tier.name}</p>
+              <p className="text-xs text-muted-foreground">{tier.requirement}</p>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+}
