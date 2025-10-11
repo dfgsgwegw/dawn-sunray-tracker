@@ -1,4 +1,4 @@
-import csvData from "@assets/DAWN_Sun_Rays_Leaderboard - Leaderboard_1759558722577.csv?raw";
+import csvData from "@assets/DAWN_Sun_Rays_Leaderboard - Leaderboard (1)_1760150789840.csv?raw";
 import Papa from "papaparse";
 
 export interface Holder {

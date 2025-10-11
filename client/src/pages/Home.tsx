@@ -9,6 +9,7 @@ import SearchResult from "@/components/SearchResult";
 import { holders } from "@/data/leaderboardData";
 
 function getTier(sunrays: number): string {
+  if (sunrays >= 25) return "Keeper of the Flame";
   if (sunrays >= 20) return "Luminary";
   if (sunrays >= 15) return "Architect";
   if (sunrays >= 10) return "Beacon";
@@ -33,23 +34,25 @@ export default function Home() {
   }, [filteredHolders]);
 
   const stats = useMemo(() => {
+    const keeper = filteredHolders.filter(h => h.sunrays >= 25).length;
     const luminary = filteredHolders.filter(h => h.sunrays >= 20).length;
-    const architect = filteredHolders.filter(h => h.sunrays >= 15 && h.sunrays < 20).length;
-    const beacon = filteredHolders.filter(h => h.sunrays >= 10 && h.sunrays < 15).length;
-    const trailblazer = filteredHolders.filter(h => h.sunrays >= 5 && h.sunrays < 10).length;
-    const newcomer = filteredHolders.filter(h => h.sunrays < 5).length;
+    const architect = filteredHolders.filter(h => h.sunrays >= 15).length;
+    const beacon = filteredHolders.filter(h => h.sunrays >= 10).length;
+    const trailblazer = filteredHolders.filter(h => h.sunrays >= 5).length;
+    const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5).length;
     
-    return { luminary, architect, beacon, trailblazer, newcomer };
+    return { keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const tierGroups = useMemo(() => {
+    const keeper = filteredHolders.filter(h => h.sunrays >= 25);
     const luminary = filteredHolders.filter(h => h.sunrays >= 20);
-    const architect = filteredHolders.filter(h => h.sunrays >= 15 && h.sunrays < 20);
-    const beacon = filteredHolders.filter(h => h.sunrays >= 10 && h.sunrays < 15);
-    const trailblazer = filteredHolders.filter(h => h.sunrays >= 5 && h.sunrays < 10);
-    const newcomer = filteredHolders.filter(h => h.sunrays < 5);
+    const architect = filteredHolders.filter(h => h.sunrays >= 15);
+    const beacon = filteredHolders.filter(h => h.sunrays >= 10);
+    const trailblazer = filteredHolders.filter(h => h.sunrays >= 5);
+    const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5);
 
-    return { luminary, architect, beacon, trailblazer, newcomer };
+    return { keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const top3 = useMemo(() => {
@@ -105,6 +108,15 @@ export default function Home() {
             Holders by Tier
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {tierGroups.keeper.length > 0 && (
+              <TierCard
+                tierName="Keeper of the Flame"
+                minSunrays={25}
+                holders={tierGroups.keeper}
+                gradient="tier-keeper-gradient"
+                glowClass="tier-glow-keeper"
+              />
+            )}
             {tierGroups.luminary.length > 0 && (
               <TierCard
                 tierName="Luminary"

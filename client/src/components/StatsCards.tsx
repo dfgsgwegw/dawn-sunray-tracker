@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Sun } from "lucide-react";
 
 interface TierStats {
+  keeper: number;
   luminary: number;
   architect: number;
   beacon: number;
@@ -15,6 +16,7 @@ interface StatsCardsProps {
 
 export default function StatsCards({ stats }: StatsCardsProps) {
   const tiers = [
+    { name: "Keeper of the Flame", count: stats.keeper, color: "tier-keeper", requirement: "25+ Sunrays", gradient: "tier-keeper-gradient" },
     { name: "Luminary", count: stats.luminary, color: "tier-luminary", requirement: "20+ Sunrays", gradient: "tier-luminary-gradient" },
     { name: "Architect", count: stats.architect, color: "tier-architect", requirement: "15+ Sunrays", gradient: "tier-architect-gradient" },
     { name: "Beacon", count: stats.beacon, color: "tier-beacon", requirement: "10+ Sunrays", gradient: "tier-beacon-gradient" },
@@ -23,7 +25,7 @@ export default function StatsCards({ stats }: StatsCardsProps) {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6">
       {tiers.map((tier) => (
         <Card 
           key={tier.name} 
