@@ -2,7 +2,7 @@
 
 ## Overview
 
-A Discord community leaderboard application that displays and ranks members based on their "Sunray" achievement points. The application features a tiered ranking system (Luminary, Architect, Beacon, Trailblazer, Newcomer) with a gaming-inspired visual design built on Material Design principles. Users can search for specific Discord usernames and view global rankings, tier statistics, and top performers on a podium display.
+A Discord community leaderboard application that displays and ranks members based on their "Sunray" achievement points. The application features a tiered ranking system with **cascading tier logic** where users with higher-tier NFTs appear in all lower tiers. The six tiers are: Keeper of the Flame (25+), Luminary (20+), Architect (15+), Beacon (10+), Trailblazer (5+), and Newcomer (1-4). Features a gaming-inspired visual design with custom tier colors, search functionality with rank display, and a podium for top performers.
 
 ## User Preferences
 
@@ -19,14 +19,23 @@ Preferred communication style: Simple, everyday language.
 **UI Component Library**: Shadcn/ui (New York style) with Radix UI primitives for accessible, composable components. All components use the `@/components` alias pattern and are fully typed with TypeScript.
 
 **Styling**: Tailwind CSS with custom design tokens for a cosmic/sunray theme featuring:
-- Dark mode primary color scheme with deep space navy backgrounds
-- Five distinct tier colors (gold, purple, blue, emerald, silver)
+- Light mode color scheme with warm peach/tan backgrounds for better background image visibility
+- Six distinct tier colors: flame orange (Keeper), gold (Luminary), purple (Architect), blue (Beacon), emerald (Trailblazer), silver (Newcomer)
 - Custom CSS variables for elevation effects and button borders
 - Responsive grid layouts with mobile-first breakpoints
+- Tier-specific gradients and glow effects for visual hierarchy
 
 **State Management**: TanStack Query (React Query) for server state with custom query client configuration disabling automatic refetching.
 
-**Data Source**: Static CSV file (`DAWN_Sun_Rays_Leaderboard`) parsed client-side using PapaParse library. Data is loaded at build time and processed into a sorted array of holders with username and sunray count.
+**Data Source**: Static CSV file (`DAWN_Sun_Rays_Leaderboard - Leaderboard (1)_1760150789840.csv`) parsed client-side using PapaParse library. Data is loaded at build time and processed into a sorted array of holders with username and sunray count. CSV is updated weekly and requires rebuild/redeploy to reflect new data.
+
+**Tier Logic**: Implements cascading tier system where users appear in all tiers they qualify for:
+- 25+ sun rays: appears in all 5 tiers (Keeper, Luminary, Architect, Beacon, Trailblazer)
+- 20-24 sun rays: appears in 4 tiers (Luminary, Architect, Beacon, Trailblazer)
+- 15-19 sun rays: appears in 3 tiers (Architect, Beacon, Trailblazer)
+- 10-14 sun rays: appears in 2 tiers (Beacon, Trailblazer)
+- 5-9 sun rays: appears in 1 tier (Trailblazer)
+- 1-4 sun rays: appears only in Newcomer tier
 
 **Design System**: 
 - Typography uses Inter for UI and Space Grotesk for display text
