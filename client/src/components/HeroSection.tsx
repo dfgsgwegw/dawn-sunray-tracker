@@ -1,7 +1,9 @@
 import { Search, ExternalLink } from "lucide-react";
+import { SiX } from "react-icons/si";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import backgroundImage from "@assets/1500x500 (1)_1759559352529.jpeg";
 
 interface HeroSectionProps {
@@ -39,7 +41,7 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
           />
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-3">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button
             asChild
             variant="outline"
@@ -59,6 +61,41 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
               <ExternalLink className="w-4 h-4" />
             </a>
           </Button>
+          
+          <Button
+            asChild
+            variant="outline"
+            className="bg-background/80 backdrop-blur-sm border-border/50"
+            data-testid="button-dawn-x"
+          >
+            <a
+              href="https://x.com/dawninternet"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2"
+            >
+              <SiX className="w-4 h-4" />
+              <span>Follow Dawn</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </Button>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-2">
+          <a
+            href="https://x.com/lauda7916"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-white/90 hover:text-white transition-colors"
+            data-testid="link-creator"
+          >
+            <Avatar className="w-8 h-8 border-2 border-white/20">
+              <AvatarImage src="https://pbs.twimg.com/profile_images/1881049764424769536/GwpTMRc7_400x400.jpg" alt="Creator" />
+              <AvatarFallback>LA</AvatarFallback>
+            </Avatar>
+            <span className="text-sm">Created by @lauda7916</span>
+            <SiX className="w-3 h-3" />
+          </a>
         </div>
       </div>
     </div>
