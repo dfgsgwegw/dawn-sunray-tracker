@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import HeroSection from "@/components/HeroSection";
 import StatsCards from "@/components/StatsCards";
 import TierCard from "@/components/TierCard";
@@ -6,7 +7,11 @@ import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
-import { holders } from "@/data/leaderboardData";
+
+interface Holder {
+  username: string;
+  sunrays: number;
+}
 
 function getTier(sunrays: number): string {
   if (sunrays >= 25) return "Keeper of the Flame";
@@ -20,11 +25,16 @@ function getTier(sunrays: number): string {
 export default function Home() {
   const [searchValue, setSearchValue] = useState("");
 
+  const { data: holders = [], isLoading } = useQuery<Holder[]>({
+    queryKey: ['/api/leaderboard'],
+    refetchInterval: 30000,
+  });
+
   const filteredHolders = useMemo(() => {
     return holders.filter(holder =>
       holder.username.toLowerCase().includes(searchValue.toLowerCase())
     );
-  }, [searchValue]);
+  }, [searchValue, holders]);
 
   const holdersWithTiers = useMemo(() => {
     return filteredHolders.map(holder => ({
@@ -73,11 +83,22 @@ export default function Home() {
       };
     }
     return null;
-  }, [searchValue]);
+  }, [searchValue, holders]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <p className="mt-4 text-muted-foreground">Loading leaderboard data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} />
+      <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={holders.length} />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
         {searchedUser && (

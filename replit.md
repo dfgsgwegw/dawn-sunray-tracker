@@ -27,7 +27,7 @@ Preferred communication style: Simple, everyday language.
 
 **State Management**: TanStack Query (React Query) for server state with custom query client configuration disabling automatic refetching.
 
-**Data Source**: Static CSV file (`DAWN_Sun_Rays_Leaderboard - Leaderboard (1)_1760150789840.csv`) parsed client-side using PapaParse library. Data is loaded at build time and processed into a sorted array of holders with username and sunray count. CSV is updated weekly and requires rebuild/redeploy to reflect new data.
+**Data Source**: Live Google Sheets integration fetching data from spreadsheet `1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s`. Data is fetched server-side via `/api/leaderboard` endpoint and auto-refreshes every 30 seconds on the frontend using TanStack Query. Backend fetches CSV export from Google Sheets and parses it to return JSON array of holders with username and sunray count. This allows team to update the spreadsheet and see changes reflected on the website without redeployment.
 
 **Tier Logic**: Implements cascading tier system where users appear in all tiers they qualify for:
 - 25+ sun rays: appears in all 5 tiers (Keeper, Luminary, Architect, Beacon, Trailblazer)
@@ -49,7 +49,10 @@ Preferred communication style: Simple, everyday language.
 
 **Development Setup**: Vite middleware in development mode with HMR support; static file serving in production from compiled `dist/public` directory.
 
-**API Structure**: RESTful API with `/api` prefix pattern. Currently minimal backend with placeholder routes - designed to be extended with CRUD operations through the storage interface.
+**API Structure**: RESTful API with `/api` prefix pattern. 
+
+**Endpoints**:
+- `GET /api/leaderboard`: Fetches latest leaderboard data from Google Sheets (spreadsheet ID: 1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s) and returns sorted JSON array of holders
 
 **Session Management**: Infrastructure includes connect-pg-simple for PostgreSQL session storage (prepared for future authentication needs).
 
@@ -104,3 +107,17 @@ Preferred communication style: Simple, everyday language.
 **Date Handling**: date-fns library for date formatting and manipulation.
 
 **Asset Management**: Static assets (like the cosmic background image) stored in `attached_assets` directory and imported via Vite's asset handling.
+
+### NFT Integration
+
+**Magic Eden Marketplace**: Link to DAWN Sun Ray Badges (Season 1) NFT collection on Magic Eden marketplace (https://magiceden.io/marketplace/gc9syubdmyfrulfbtbv2ke1hn5z9qszdxegtfbanutuc). NFT count badge dynamically displays total number of holders from the Google Sheets data.
+
+### Google Sheets Integration
+
+**Implementation**: Server-side integration without authentication using public CSV export URL. The Google Sheets document must be publicly readable for this to work.
+
+**Spreadsheet ID**: `1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s`
+
+**Auto-Refresh**: Frontend automatically refetches data every 30 seconds using TanStack Query's `refetchInterval` option.
+
+**Note**: User declined the Replit Google Sheets connector integration. Current implementation uses direct fetch to Google Sheets CSV export endpoint. If authentication is needed in the future, will require setting up Google Sheets API credentials as secrets.

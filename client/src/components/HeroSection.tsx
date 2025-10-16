@@ -7,9 +7,10 @@ import backgroundImage from "@assets/1500x500 (1)_1759559352529.jpeg";
 interface HeroSectionProps {
   searchValue: string;
   onSearchChange: (value: string) => void;
+  totalNFTs?: number;
 }
 
-export default function HeroSection({ searchValue, onSearchChange }: HeroSectionProps) {
+export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 57 }: HeroSectionProps) {
   return (
     <div className="relative min-h-[400px] md:min-h-[500px] flex items-center justify-center overflow-hidden">
       <div 
@@ -53,7 +54,7 @@ export default function HeroSection({ searchValue, onSearchChange }: HeroSection
             >
               <span>View NFT Collection</span>
               <Badge variant="secondary" data-testid="badge-nft-count">
-                57 NFTs
+                {totalNFTs} NFTs
               </Badge>
               <ExternalLink className="w-4 h-4" />
             </a>
