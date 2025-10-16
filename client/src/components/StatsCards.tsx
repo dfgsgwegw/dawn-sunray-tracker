@@ -10,18 +10,28 @@ interface TierStats {
   newcomer: number;
 }
 
-interface StatsCardsProps {
-  stats: TierStats;
+interface BadgeImages {
+  keeper?: string;
+  luminary?: string;
+  architect?: string;
+  beacon?: string;
+  trailblazer?: string;
+  newcomer?: string;
 }
 
-export default function StatsCards({ stats }: StatsCardsProps) {
+interface StatsCardsProps {
+  stats: TierStats;
+  badgeImages?: BadgeImages;
+}
+
+export default function StatsCards({ stats, badgeImages }: StatsCardsProps) {
   const tiers = [
-    { name: "Keeper of the Flame", count: stats.keeper, color: "tier-keeper", requirement: "25+ Sunrays", gradient: "tier-keeper-gradient" },
-    { name: "Luminary", count: stats.luminary, color: "tier-luminary", requirement: "20+ Sunrays", gradient: "tier-luminary-gradient" },
-    { name: "Architect", count: stats.architect, color: "tier-architect", requirement: "15+ Sunrays", gradient: "tier-architect-gradient" },
-    { name: "Beacon", count: stats.beacon, color: "tier-beacon", requirement: "10+ Sunrays", gradient: "tier-beacon-gradient" },
-    { name: "Trailblazer", count: stats.trailblazer, color: "tier-trailblazer", requirement: "5+ Sunrays", gradient: "tier-trailblazer-gradient" },
-    { name: "Newcomer", count: stats.newcomer, color: "tier-newcomer", requirement: "1-4 Sunrays", gradient: "tier-newcomer-gradient" },
+    { name: "Keeper of the Flame", count: stats.keeper, color: "tier-keeper", requirement: "25+ Sunrays", gradient: "tier-keeper-gradient", badge: badgeImages?.keeper, key: "keeper" },
+    { name: "Luminary", count: stats.luminary, color: "tier-luminary", requirement: "20+ Sunrays", gradient: "tier-luminary-gradient", badge: badgeImages?.luminary, key: "luminary" },
+    { name: "Architect", count: stats.architect, color: "tier-architect", requirement: "15+ Sunrays", gradient: "tier-architect-gradient", badge: badgeImages?.architect, key: "architect" },
+    { name: "Beacon", count: stats.beacon, color: "tier-beacon", requirement: "10+ Sunrays", gradient: "tier-beacon-gradient", badge: badgeImages?.beacon, key: "beacon" },
+    { name: "Trailblazer", count: stats.trailblazer, color: "tier-trailblazer", requirement: "5+ Sunrays", gradient: "tier-trailblazer-gradient", badge: badgeImages?.trailblazer, key: "trailblazer" },
+    { name: "Newcomer", count: stats.newcomer, color: "tier-newcomer", requirement: "1-4 Sunrays", gradient: "tier-newcomer-gradient", badge: badgeImages?.newcomer, key: "newcomer" },
   ];
 
   return (
@@ -33,8 +43,12 @@ export default function StatsCards({ stats }: StatsCardsProps) {
           data-testid={`card-tier-${tier.name.toLowerCase()}`}
         >
           <div className="flex flex-col gap-3">
-            <div className={`w-12 h-12 rounded-full ${tier.gradient} flex items-center justify-center`}>
-              <Sun className="w-6 h-6 text-white" />
+            <div className={`w-12 h-12 ${tier.badge ? '' : 'rounded-full'} ${tier.gradient} flex items-center justify-center overflow-hidden`}>
+              {tier.badge ? (
+                <img src={tier.badge} alt={`${tier.name} badge`} className="w-full h-full object-cover" />
+              ) : (
+                <Sun className="w-6 h-6 text-white" />
+              )}
             </div>
             <div>
               <h3 className="text-2xl font-bold mb-1" data-testid={`text-count-${tier.name.toLowerCase()}`}>

@@ -132,7 +132,16 @@ export default function Home() {
           </div>
         )}
         
-        <StatsCards stats={stats} />
+        <StatsCards 
+          stats={stats} 
+          badgeImages={{
+            keeper: keeperBadge,
+            luminary: luminaryBadge,
+            architect: architectBadge,
+            beacon: beaconBadge,
+            trailblazer: trailblazerBadge
+          }}
+        />
 
         <div className="mt-12 md:mt-20">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center font-[family-name:var(--font-display)]">
