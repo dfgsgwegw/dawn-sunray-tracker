@@ -1,5 +1,7 @@
-import { Search } from "lucide-react";
+import { Search, ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import backgroundImage from "@assets/1500x500 (1)_1759559352529.jpeg";
 
 interface HeroSectionProps {
@@ -34,6 +36,28 @@ export default function HeroSection({ searchValue, onSearchChange }: HeroSection
             className="h-14 pl-12 pr-4 text-base bg-background/80 backdrop-blur-sm border-border/50 focus-visible:ring-primary"
             data-testid="input-search"
           />
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <Button
+            asChild
+            variant="outline"
+            className="bg-background/80 backdrop-blur-sm border-border/50"
+            data-testid="button-nft-marketplace"
+          >
+            <a
+              href="https://magiceden.io/marketplace/gc9syubdmyfrulfbtbv2ke1hn5z9qszdxegtfbanutuc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2"
+            >
+              <span>View NFT Collection</span>
+              <Badge variant="secondary" data-testid="badge-nft-count">
+                57 NFTs
+              </Badge>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </Button>
         </div>
       </div>
     </div>
