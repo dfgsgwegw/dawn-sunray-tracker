@@ -21,7 +21,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i];
-        const match = line.match(/^"([^"]+)",(\d+)/);
+        const match = line.match(/^"([^"]+)","(\d+)"/);
         
         if (match) {
           const username = match[1].trim();
