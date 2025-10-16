@@ -85,6 +85,11 @@ export default function Home() {
     return null;
   }, [searchValue, holders]);
 
+  // Calculate NFT count excluding Newcomers (only 5+ Sunrays)
+  const totalNFTs = useMemo(() => {
+    return holders.filter(h => h.sunrays >= 5).length;
+  }, [holders]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -95,11 +100,6 @@ export default function Home() {
       </div>
     );
   }
-
-  // Calculate NFT count excluding Newcomers (only 5+ Sunrays)
-  const totalNFTs = useMemo(() => {
-    return holders.filter(h => h.sunrays >= 5).length;
-  }, [holders]);
 
   return (
     <div className="min-h-screen bg-background">
