@@ -27,7 +27,13 @@ export default function TierCard({ tierName, minSunrays, holders, gradient, glow
       <div className="flex items-start gap-4 mb-4">
         <div className={`w-16 h-16 ${badgeImage ? '' : 'rounded-full'} ${gradient} ${glowClass} flex items-center justify-center flex-shrink-0 overflow-hidden`}>
           {badgeImage ? (
-            <img src={badgeImage} alt={`${tierName} badge`} className="w-full h-full object-cover" />
+            <img 
+              src={badgeImage} 
+              alt={`${tierName} badge`} 
+              className="w-full h-full object-cover" 
+              loading="lazy"
+              decoding="async"
+            />
           ) : (
             <Sun className="w-8 h-8 text-white" />
           )}

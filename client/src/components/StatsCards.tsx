@@ -45,7 +45,13 @@ export default function StatsCards({ stats, badgeImages }: StatsCardsProps) {
           <div className="flex flex-col gap-3">
             <div className={`w-12 h-12 ${tier.badge ? '' : 'rounded-full'} ${tier.gradient} flex items-center justify-center overflow-hidden`}>
               {tier.badge ? (
-                <img src={tier.badge} alt={`${tier.name} badge`} className="w-full h-full object-cover" />
+                <img 
+                  src={tier.badge} 
+                  alt={`${tier.name} badge`} 
+                  className="w-full h-full object-cover" 
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <Sun className="w-6 h-6 text-white" />
               )}

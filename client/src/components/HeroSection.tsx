@@ -90,7 +90,11 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
             data-testid="link-creator"
           >
             <Avatar className="w-8 h-8 border-2 border-white/20">
-              <AvatarImage src="https://pbs.twimg.com/profile_images/1881049764424769536/GwpTMRc7_400x400.jpg" alt="Creator" />
+              <AvatarImage 
+                src="https://pbs.twimg.com/profile_images/1881049764424769536/GwpTMRc7_400x400.jpg" 
+                alt="Creator"
+                loading="lazy"
+              />
               <AvatarFallback>LA</AvatarFallback>
             </Avatar>
             <span className="text-sm">Created by @lauda7916</span>
