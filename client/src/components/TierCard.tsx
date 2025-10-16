@@ -15,17 +15,22 @@ interface TierCardProps {
   holders: Holder[];
   gradient: string;
   glowClass: string;
+  badgeImage?: string;
 }
 
-export default function TierCard({ tierName, minSunrays, holders, gradient, glowClass }: TierCardProps) {
+export default function TierCard({ tierName, minSunrays, holders, gradient, glowClass, badgeImage }: TierCardProps) {
   const [expanded, setExpanded] = useState(false);
   const displayHolders = expanded ? holders : holders.slice(0, 3);
 
   return (
     <Card className="p-6">
       <div className="flex items-start gap-4 mb-4">
-        <div className={`w-16 h-16 rounded-full ${gradient} ${glowClass} flex items-center justify-center flex-shrink-0`}>
-          <Sun className="w-8 h-8 text-white" />
+        <div className={`w-16 h-16 ${badgeImage ? '' : 'rounded-full'} ${gradient} ${glowClass} flex items-center justify-center flex-shrink-0 overflow-hidden`}>
+          {badgeImage ? (
+            <img src={badgeImage} alt={`${tierName} badge`} className="w-full h-full object-cover" />
+          ) : (
+            <Sun className="w-8 h-8 text-white" />
+          )}
         </div>
         <div className="flex-1">
           <h3 className="text-2xl font-bold mb-1 font-[family-name:var(--font-display)]" data-testid={`text-tier-${tierName.toLowerCase()}`}>

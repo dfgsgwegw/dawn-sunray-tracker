@@ -7,6 +7,7 @@ import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
+import trailblazerBadge from "@assets/Screenshot 2025-10-16 111143_1760593318271.png";
 
 interface Holder {
   username: string;
@@ -177,6 +178,7 @@ export default function Home() {
                 holders={tierGroups.trailblazer}
                 gradient="tier-trailblazer-gradient"
                 glowClass="tier-glow-trailblazer"
+                badgeImage={trailblazerBadge}
               />
             )}
             {tierGroups.newcomer.length > 0 && (
