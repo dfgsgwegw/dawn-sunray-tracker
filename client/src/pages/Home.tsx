@@ -7,11 +7,11 @@ import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
-import trailblazerBadge from "@assets/Screenshot 2025-10-16 111143_1760593318271.png";
-import beaconBadge from "@assets/beacon_1760594678402.png";
-import architectBadge from "@assets/architect_1760594678403.png";
-import luminaryBadge from "@assets/luminary_1760594678403.png";
-import keeperBadge from "@assets/keeper of the flame_1760594683709.png";
+import trailblazerBadge from "@assets/trailblazer_optimized.png";
+import beaconBadge from "@assets/beacon_optimized.png";
+import architectBadge from "@assets/architect_optimized.png";
+import luminaryBadge from "@assets/luminary_optimized.png";
+import keeperBadge from "@assets/keeper_optimized.png";
 
 interface Holder {
   username: string;
