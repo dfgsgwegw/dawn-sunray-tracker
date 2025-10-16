@@ -54,12 +54,28 @@ Preferred communication style: Simple, everyday language.
 **Endpoints**:
 - `GET /api/leaderboard`: Fetches latest leaderboard data from Google Sheets (spreadsheet ID: 1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s) and returns sorted JSON array of holders
 
+**Shared Application Factory**: `server/app.ts` exports `createApp()` function that creates Express app with all middleware (logging, error handling) and routes. This factory pattern ensures consistent behavior across development and serverless deployments.
+
+**Modular Architecture**:
+- `server/logger.ts`: Lightweight logging module (no dev dependencies)
+- `server/leaderboard.ts`: Centralized Google Sheets data fetching with PapaParse CSV parsing, response validation, and error handling
+- `server/routes.ts`: Route registration using shared data fetching logic
+- `server/app.ts`: Express app factory with all middleware
+- `server/index.ts`: Development server entry point
+
 **Session Management**: Infrastructure includes connect-pg-simple for PostgreSQL session storage (prepared for future authentication needs).
 
 **Build Process**: 
 - Client: Vite builds React app to `dist/public`
 - Server: esbuild bundles Express server to `dist/index.js` as ESM module
 - Separate TypeScript compilation checking via `tsc --noEmit`
+
+**Netlify Serverless Deployment**: Application supports deployment to Netlify using serverless functions:
+- `netlify/functions/api.ts`: Wraps shared Express app using serverless-http
+- `netlify.toml`: Build configuration with esbuild bundler and /api/* redirects
+- Serverless function uses the same `createApp()` factory as development server, ensuring identical middleware and routes
+- No dev dependencies bundled in serverless function (lightweight production bundle)
+- Google Sheets auto-update continues working on Netlify with no redeployment needed
 
 ### Data Storage Solutions
 
