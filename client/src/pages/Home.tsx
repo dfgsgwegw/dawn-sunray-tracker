@@ -86,9 +86,16 @@ export default function Home() {
     return null;
   }, [searchValue, holders]);
 
-  // Calculate NFT count excluding Newcomers (only 5+ Sunrays)
+  // Calculate total NFTs: each person gets one NFT per tier they qualify for
+  // So total = sum of all tier counts (Trailblazer + Beacon + Architect + Luminary + Keeper)
   const totalNFTs = useMemo(() => {
-    return holders.filter(h => h.sunrays >= 5).length;
+    const trailblazer = holders.filter(h => h.sunrays >= 5).length;
+    const beacon = holders.filter(h => h.sunrays >= 10).length;
+    const architect = holders.filter(h => h.sunrays >= 15).length;
+    const luminary = holders.filter(h => h.sunrays >= 20).length;
+    const keeper = holders.filter(h => h.sunrays >= 25).length;
+    
+    return trailblazer + beacon + architect + luminary + keeper;
   }, [holders]);
 
   if (isLoading) {
