@@ -96,9 +96,14 @@ export default function Home() {
     );
   }
 
+  // Calculate NFT count excluding Newcomers (only 5+ Sunrays)
+  const totalNFTs = useMemo(() => {
+    return holders.filter(h => h.sunrays >= 5).length;
+  }, [holders]);
+
   return (
     <div className="min-h-screen bg-background">
-      <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={holders.length} />
+      <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={totalNFTs} />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
         {searchedUser && (
