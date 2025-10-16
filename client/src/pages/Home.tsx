@@ -8,6 +8,10 @@ import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
 import trailblazerBadge from "@assets/Screenshot 2025-10-16 111143_1760593318271.png";
+import beaconBadge from "@assets/beacon_1760594678402.png";
+import architectBadge from "@assets/architect_1760594678403.png";
+import luminaryBadge from "@assets/luminary_1760594678403.png";
+import keeperBadge from "@assets/keeper of the flame_1760594683709.png";
 
 interface Holder {
   username: string;
@@ -149,6 +153,7 @@ export default function Home() {
                 holders={tierGroups.keeper}
                 gradient="tier-keeper-gradient"
                 glowClass="tier-glow-keeper"
+                badgeImage={keeperBadge}
               />
             )}
             {tierGroups.luminary.length > 0 && (
@@ -158,6 +163,7 @@ export default function Home() {
                 holders={tierGroups.luminary}
                 gradient="tier-luminary-gradient"
                 glowClass="tier-glow-luminary"
+                badgeImage={luminaryBadge}
               />
             )}
             {tierGroups.architect.length > 0 && (
@@ -167,6 +173,7 @@ export default function Home() {
                 holders={tierGroups.architect}
                 gradient="tier-architect-gradient"
                 glowClass="tier-glow-architect"
+                badgeImage={architectBadge}
               />
             )}
             {tierGroups.beacon.length > 0 && (
@@ -176,6 +183,7 @@ export default function Home() {
                 holders={tierGroups.beacon}
                 gradient="tier-beacon-gradient"
                 glowClass="tier-glow-beacon"
+                badgeImage={beaconBadge}
               />
             )}
             {tierGroups.trailblazer.length > 0 && (
