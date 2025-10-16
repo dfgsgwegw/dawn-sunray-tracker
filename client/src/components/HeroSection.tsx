@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import backgroundImage from "@assets/1500x500 (1)_1759559352529.jpeg";
+import creatorAvatar from "@assets/2Tb3-Ujx_400x400_1760602273491.jpg";
 
 interface HeroSectionProps {
   searchValue: string;
@@ -91,9 +92,8 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
           >
             <Avatar className="w-8 h-8 border-2 border-white/20">
               <AvatarImage 
-                src="https://pbs.twimg.com/profile_images/1881049764424769536/GwpTMRc7_400x400.jpg" 
+                src={creatorAvatar} 
                 alt="Creator"
-                loading="lazy"
               />
               <AvatarFallback>LA</AvatarFallback>
             </Avatar>
