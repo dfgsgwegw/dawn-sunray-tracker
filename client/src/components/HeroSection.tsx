@@ -45,21 +45,21 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button
             asChild
-            variant="outline"
-            className="bg-background/80 backdrop-blur-sm border-border/50"
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg font-bold shadow-lg"
             data-testid="button-nft-marketplace"
           >
             <a
               href="https://magiceden.io/marketplace/gc9syubdmyfrulfbtbv2ke1hn5z9qszdxegtfbanutuc"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2"
+              className="flex items-center gap-3"
             >
-              <span>View NFT Collection</span>
-              <Badge variant="secondary" data-testid="badge-nft-count">
+              <span>View / Buy NFT Collection</span>
+              <Badge variant="secondary" className="text-lg px-3 py-1" data-testid="badge-nft-count">
                 {totalNFTs} NFTs
               </Badge>
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-5 h-5" />
             </a>
           </Button>
           
