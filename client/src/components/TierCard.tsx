@@ -25,7 +25,7 @@ export default function TierCard({ tierName, minSunrays, holders, gradient, glow
   return (
     <Card className="p-6">
       <div className="flex items-start gap-4 mb-4">
-        <div className={`w-16 h-16 ${badgeImage ? '' : 'rounded-full'} ${gradient} ${glowClass} flex items-center justify-center flex-shrink-0 overflow-hidden`}>
+        <div className={`w-24 h-24 ${badgeImage ? '' : 'rounded-full'} ${gradient} ${glowClass} flex items-center justify-center flex-shrink-0 overflow-hidden`}>
           {badgeImage ? (
             <img 
               src={badgeImage} 

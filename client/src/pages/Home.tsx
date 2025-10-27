@@ -12,6 +12,7 @@ import beaconBadge from "@assets/beacon_optimized.png";
 import architectBadge from "@assets/architect_optimized.png";
 import luminaryBadge from "@assets/luminary_optimized.png";
 import keeperBadge from "@assets/keeper_optimized.png";
+import solarSentinelBadge from "@assets/solar_sentinel.png";
 
 interface Holder {
   username: string;
@@ -19,6 +20,7 @@ interface Holder {
 }
 
 function getTier(sunrays: number): string {
+  if (sunrays >= 30) return "Solar Sentinel";
   if (sunrays >= 25) return "Keeper of the Flame";
   if (sunrays >= 20) return "Luminary";
   if (sunrays >= 15) return "Architect";
@@ -49,6 +51,7 @@ export default function Home() {
   }, [filteredHolders]);
 
   const stats = useMemo(() => {
+    const solarSentinel = filteredHolders.filter(h => h.sunrays >= 30).length;
     const keeper = filteredHolders.filter(h => h.sunrays >= 25).length;
     const luminary = filteredHolders.filter(h => h.sunrays >= 20).length;
     const architect = filteredHolders.filter(h => h.sunrays >= 15).length;
@@ -56,10 +59,11 @@ export default function Home() {
     const trailblazer = filteredHolders.filter(h => h.sunrays >= 5).length;
     const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5).length;
     
-    return { keeper, luminary, architect, beacon, trailblazer, newcomer };
+    return { solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const tierGroups = useMemo(() => {
+    const solarSentinel = filteredHolders.filter(h => h.sunrays >= 30);
     const keeper = filteredHolders.filter(h => h.sunrays >= 25);
     const luminary = filteredHolders.filter(h => h.sunrays >= 20);
     const architect = filteredHolders.filter(h => h.sunrays >= 15);
@@ -67,7 +71,7 @@ export default function Home() {
     const trailblazer = filteredHolders.filter(h => h.sunrays >= 5);
     const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5);
 
-    return { keeper, luminary, architect, beacon, trailblazer, newcomer };
+    return { solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const top3 = useMemo(() => {
@@ -91,15 +95,16 @@ export default function Home() {
   }, [searchValue, holders]);
 
   // Calculate total NFTs: each person gets one NFT per tier they qualify for
-  // So total = sum of all tier counts (Trailblazer + Beacon + Architect + Luminary + Keeper)
+  // So total = sum of all tier counts (Trailblazer + Beacon + Architect + Luminary + Keeper + Solar Sentinel)
   const totalNFTs = useMemo(() => {
     const trailblazer = holders.filter(h => h.sunrays >= 5).length;
     const beacon = holders.filter(h => h.sunrays >= 10).length;
     const architect = holders.filter(h => h.sunrays >= 15).length;
     const luminary = holders.filter(h => h.sunrays >= 20).length;
     const keeper = holders.filter(h => h.sunrays >= 25).length;
+    const solarSentinel = holders.filter(h => h.sunrays >= 30).length;
     
-    return trailblazer + beacon + architect + luminary + keeper;
+    return trailblazer + beacon + architect + luminary + keeper + solarSentinel;
   }, [holders]);
 
   if (isLoading) {
@@ -135,6 +140,7 @@ export default function Home() {
         <StatsCards 
           stats={stats} 
           badgeImages={{
+            solarSentinel: solarSentinelBadge,
             keeper: keeperBadge,
             luminary: luminaryBadge,
             architect: architectBadge,
@@ -155,6 +161,16 @@ export default function Home() {
             Holders by Tier
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {tierGroups.solarSentinel.length > 0 && (
+              <TierCard
+                tierName="Solar Sentinel"
+                minSunrays={30}
+                holders={tierGroups.solarSentinel}
+                gradient="tier-solar-sentinel-gradient"
+                glowClass="tier-glow-solar-sentinel"
+                badgeImage={solarSentinelBadge}
+              />
+            )}
             {tierGroups.keeper.length > 0 && (
               <TierCard
                 tierName="Keeper of the Flame"

@@ -93,6 +93,8 @@
   --spacing: 0.25rem;
 
   /* Tier-specific colors for badges and accents */
+  --tier-solar-sentinel: 40 100% 50%;
+  --tier-solar-sentinel-foreground: 40 10% 98%;
   --tier-keeper: 20 95% 60%;
   --tier-keeper-foreground: 20 10% 98%;
   --tier-luminary: 45 95% 60%;
@@ -210,6 +212,8 @@
   --chart-5: 220 10% 65%;
 
   /* Tier-specific colors for badges and accents - adjusted for dark mode */
+  --tier-solar-sentinel: 40 100% 60%;
+  --tier-solar-sentinel-foreground: 40 20% 15%;
   --tier-keeper: 20 95% 65%;
   --tier-keeper-foreground: 20 20% 15%;
   --tier-luminary: 45 95% 65%;
@@ -383,6 +387,10 @@
   }
 
   /* Tier-specific gradient utilities */
+  .tier-solar-sentinel-gradient {
+    background: linear-gradient(135deg, hsl(var(--tier-solar-sentinel)) 0%, hsl(45 100% 45%) 100%);
+  }
+
   .tier-keeper-gradient {
     background: linear-gradient(135deg, hsl(var(--tier-keeper)) 0%, hsl(20 90% 50%) 100%);
   }
@@ -408,6 +416,10 @@
   }
 
   /* Glow effects for tier badges */
+  .tier-glow-solar-sentinel {
+    box-shadow: 0 0 20px hsl(var(--tier-solar-sentinel) / 0.5), 0 0 40px hsl(var(--tier-solar-sentinel) / 0.3);
+  }
+
   .tier-glow-keeper {
     box-shadow: 0 0 20px hsl(var(--tier-keeper) / 0.4), 0 0 40px hsl(var(--tier-keeper) / 0.2);
   }
