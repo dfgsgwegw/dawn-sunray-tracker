@@ -248,7 +248,7 @@ export default function Home() {
         )}
       </div>
 
-      <UpdateIndicator lastUpdate="October 11, 2025" nextUpdate="Sunday, October 18" />
+      <UpdateIndicator />
     </div>
   );
 }
