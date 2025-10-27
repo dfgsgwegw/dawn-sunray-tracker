@@ -46,7 +46,7 @@ export default function StatsCards({ stats, badgeImages }: StatsCardsProps) {
           data-testid={`card-tier-${tier.name.toLowerCase()}`}
         >
           <div className="flex flex-col gap-3">
-            <div className={`w-12 h-12 ${tier.badge ? '' : 'rounded-full'} ${tier.gradient} flex items-center justify-center overflow-hidden`}>
+            <div className={`w-16 h-16 ${tier.badge ? '' : 'rounded-full'} ${tier.gradient} flex items-center justify-center overflow-hidden`}>
               {tier.badge ? (
                 <img 
                   src={tier.badge} 
