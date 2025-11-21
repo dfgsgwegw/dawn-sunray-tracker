@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Sun } from "lucide-react";
 
 interface TierStats {
+  dawnAscendant: number;
   solarSentinel: number;
   keeper: number;
   luminary: number;
@@ -12,6 +13,7 @@ interface TierStats {
 }
 
 interface BadgeImages {
+  dawnAscendant?: string;
   solarSentinel?: string;
   keeper?: string;
   luminary?: string;
@@ -28,6 +30,7 @@ interface StatsCardsProps {
 
 export default function StatsCards({ stats, badgeImages }: StatsCardsProps) {
   const tiers = [
+    { name: "Dawn Ascendant", count: stats.dawnAscendant, color: "tier-dawn-ascendant", requirement: "35+ Sunrays", gradient: "tier-dawn-ascendant-gradient", badge: badgeImages?.dawnAscendant, key: "dawnAscendant" },
     { name: "Solar Sentinel", count: stats.solarSentinel, color: "tier-solar-sentinel", requirement: "30+ Sunrays", gradient: "tier-solar-sentinel-gradient", badge: badgeImages?.solarSentinel, key: "solarSentinel" },
     { name: "Keeper of the Flame", count: stats.keeper, color: "tier-keeper", requirement: "25+ Sunrays", gradient: "tier-keeper-gradient", badge: badgeImages?.keeper, key: "keeper" },
     { name: "Luminary", count: stats.luminary, color: "tier-luminary", requirement: "20+ Sunrays", gradient: "tier-luminary-gradient", badge: badgeImages?.luminary, key: "luminary" },
@@ -38,7 +41,7 @@ export default function StatsCards({ stats, badgeImages }: StatsCardsProps) {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 md:gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-4 md:gap-6">
       {tiers.map((tier) => (
         <Card 
           key={tier.name} 

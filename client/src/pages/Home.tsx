@@ -13,6 +13,7 @@ import architectBadge from "@assets/architect_optimized.png";
 import luminaryBadge from "@assets/luminary_optimized.png";
 import keeperBadge from "@assets/keeper_optimized.png";
 import solarSentinelBadge from "@assets/solar_sentinel.png";
+import dawnAscendantBadge from "@assets/dawn_ascendant.png";
 
 interface Holder {
   username: string;
@@ -20,6 +21,7 @@ interface Holder {
 }
 
 function getTier(sunrays: number): string {
+  if (sunrays >= 35) return "Dawn Ascendant";
   if (sunrays >= 30) return "Solar Sentinel";
   if (sunrays >= 25) return "Keeper of the Flame";
   if (sunrays >= 20) return "Luminary";
@@ -51,6 +53,7 @@ export default function Home() {
   }, [filteredHolders]);
 
   const stats = useMemo(() => {
+    const dawnAscendant = filteredHolders.filter(h => h.sunrays >= 35).length;
     const solarSentinel = filteredHolders.filter(h => h.sunrays >= 30).length;
     const keeper = filteredHolders.filter(h => h.sunrays >= 25).length;
     const luminary = filteredHolders.filter(h => h.sunrays >= 20).length;
@@ -59,10 +62,11 @@ export default function Home() {
     const trailblazer = filteredHolders.filter(h => h.sunrays >= 5).length;
     const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5).length;
     
-    return { solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
+    return { dawnAscendant, solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const tierGroups = useMemo(() => {
+    const dawnAscendant = filteredHolders.filter(h => h.sunrays >= 35);
     const solarSentinel = filteredHolders.filter(h => h.sunrays >= 30);
     const keeper = filteredHolders.filter(h => h.sunrays >= 25);
     const luminary = filteredHolders.filter(h => h.sunrays >= 20);
@@ -71,7 +75,7 @@ export default function Home() {
     const trailblazer = filteredHolders.filter(h => h.sunrays >= 5);
     const newcomer = filteredHolders.filter(h => h.sunrays >= 1 && h.sunrays < 5);
 
-    return { solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
+    return { dawnAscendant, solarSentinel, keeper, luminary, architect, beacon, trailblazer, newcomer };
   }, [filteredHolders]);
 
   const top3 = useMemo(() => {
@@ -95,7 +99,7 @@ export default function Home() {
   }, [searchValue, holders]);
 
   // Calculate total NFTs: each person gets one NFT per tier they qualify for
-  // So total = sum of all tier counts (Trailblazer + Beacon + Architect + Luminary + Keeper + Solar Sentinel)
+  // So total = sum of all tier counts (Trailblazer + Beacon + Architect + Luminary + Keeper + Solar Sentinel + Dawn Ascendant)
   const totalNFTs = useMemo(() => {
     const trailblazer = holders.filter(h => h.sunrays >= 5).length;
     const beacon = holders.filter(h => h.sunrays >= 10).length;
@@ -103,8 +107,9 @@ export default function Home() {
     const luminary = holders.filter(h => h.sunrays >= 20).length;
     const keeper = holders.filter(h => h.sunrays >= 25).length;
     const solarSentinel = holders.filter(h => h.sunrays >= 30).length;
+    const dawnAscendant = holders.filter(h => h.sunrays >= 35).length;
     
-    return trailblazer + beacon + architect + luminary + keeper + solarSentinel;
+    return trailblazer + beacon + architect + luminary + keeper + solarSentinel + dawnAscendant;
   }, [holders]);
 
   if (isLoading) {
@@ -140,6 +145,7 @@ export default function Home() {
         <StatsCards 
           stats={stats} 
           badgeImages={{
+            dawnAscendant: dawnAscendantBadge,
             solarSentinel: solarSentinelBadge,
             keeper: keeperBadge,
             luminary: luminaryBadge,
@@ -161,6 +167,16 @@ export default function Home() {
             Holders by Tier
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {tierGroups.dawnAscendant.length > 0 && (
+              <TierCard
+                tierName="Dawn Ascendant"
+                minSunrays={35}
+                holders={tierGroups.dawnAscendant}
+                gradient="tier-dawn-ascendant-gradient"
+                glowClass="tier-glow-dawn-ascendant"
+                badgeImage={dawnAscendantBadge}
+              />
+            )}
             {tierGroups.solarSentinel.length > 0 && (
               <TierCard
                 tierName="Solar Sentinel"
