@@ -34,7 +34,6 @@ function getTier(sunrays: number): string {
 
 export default function Home() {
   const [searchValue, setSearchValue] = useState("");
-  const [isWeeklyWinnersOpen, setIsWeeklyWinnersOpen] = useState(false);
 
   const { data: holders = [], isLoading } = useQuery<Holder[]>({
     queryKey: ['/api/leaderboard'],
@@ -131,12 +130,6 @@ export default function Home() {
         searchValue={searchValue} 
         onSearchChange={setSearchValue} 
         totalNFTs={totalNFTs} 
-        onOpenWeeklyWinners={() => setIsWeeklyWinnersOpen(true)}
-      />
-      
-      <WeeklyWinnersModal 
-        isOpen={isWeeklyWinnersOpen} 
-        onClose={() => setIsWeeklyWinnersOpen(false)} 
       />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">

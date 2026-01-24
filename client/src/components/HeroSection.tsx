@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Search, ExternalLink, Trophy } from "lucide-react";
 import { SiX } from "react-icons/si";
 import { Input } from "@/components/ui/input";
@@ -49,15 +50,16 @@ export default function HeroSection({
         </div>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button
-            size="lg"
-            className="bg-yellow-500 text-yellow-950 hover:bg-yellow-400 text-lg font-bold shadow-lg shadow-yellow-500/20 group h-14"
-            onClick={onOpenWeeklyWinners}
-            data-testid="button-weekly-winners"
-          >
-            <Trophy className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" />
-            <span>View Weekly Winners</span>
-          </Button>
+          <Link href="/weekly">
+            <Button
+              size="lg"
+              className="bg-yellow-500 text-yellow-950 hover:bg-yellow-400 text-lg font-bold shadow-lg shadow-yellow-500/20 group h-14"
+              data-testid="button-weekly-winners"
+            >
+              <Trophy className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" />
+              <span>View Weekly Winners</span>
+            </Button>
+          </Link>
 
           <Button
             asChild
