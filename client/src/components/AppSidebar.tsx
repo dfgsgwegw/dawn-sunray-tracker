@@ -16,6 +16,7 @@ interface WeeklyWinner {
   username: string;
   sunrays: number;
   eventName: string;
+  date?: string;
 }
 
 export function AppSidebar() {
@@ -50,7 +51,12 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="px-6 mb-2">Current Week</SidebarGroupLabel>
+          <SidebarGroupLabel className="px-6 mb-2 flex justify-between items-center">
+            <span>Current Week</span>
+            {winners.length > 0 && winners[0].date && (
+              <span className="text-[10px] opacity-50">{winners[0].date}</span>
+            )}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <ScrollArea className="h-[calc(100vh-280px)] px-4">
               <div className="space-y-3">
