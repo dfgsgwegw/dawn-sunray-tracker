@@ -33,8 +33,8 @@ export function AppSidebar() {
   );
 
   return (
-    <Sidebar side="right" className="border-l border-border/50 bg-background/95 backdrop-blur-md">
-      <SidebarHeader className="p-6">
+    <Sidebar side="right" className="border-l border-border/50 bg-sidebar/95 backdrop-blur-xl shadow-2xl">
+      <SidebarHeader className="p-6 border-b border-border/20">
         <div className="flex items-center gap-2 mb-4">
           <Trophy className="w-5 h-5 text-yellow-500" />
           <h2 className="text-xl font-bold font-[family-name:var(--font-display)]">Weekly Winners</h2>

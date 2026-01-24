@@ -127,7 +127,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <div className="fixed top-4 right-4 z-50 md:hidden">
-        <SidebarTrigger className="bg-background/80 backdrop-blur-sm border shadow-sm" />
+        <SidebarTrigger className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-full h-12 w-12" />
       </div>
       <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={totalNFTs} />
       
