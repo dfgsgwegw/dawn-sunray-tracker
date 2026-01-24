@@ -7,7 +7,7 @@ import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { WeeklyWinnersModal } from "@/components/WeeklyWinnersModal";
 import trailblazerBadge from "@assets/trailblazer_optimized.png";
 import beaconBadge from "@assets/beacon_optimized.png";
 import architectBadge from "@assets/architect_optimized.png";
@@ -34,6 +34,7 @@ function getTier(sunrays: number): string {
 
 export default function Home() {
   const [searchValue, setSearchValue] = useState("");
+  const [isWeeklyWinnersOpen, setIsWeeklyWinnersOpen] = useState(false);
 
   const { data: holders = [], isLoading } = useQuery<Holder[]>({
     queryKey: ['/api/leaderboard'],
@@ -126,10 +127,17 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="fixed top-4 right-4 z-50 md:hidden">
-        <SidebarTrigger className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg rounded-full h-12 w-12" />
-      </div>
-      <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={totalNFTs} />
+      <HeroSection 
+        searchValue={searchValue} 
+        onSearchChange={setSearchValue} 
+        totalNFTs={totalNFTs} 
+        onOpenWeeklyWinners={() => setIsWeeklyWinnersOpen(true)}
+      />
+      
+      <WeeklyWinnersModal 
+        isOpen={isWeeklyWinnersOpen} 
+        onClose={() => setIsWeeklyWinnersOpen(false)} 
+      />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
         {searchedUser && (

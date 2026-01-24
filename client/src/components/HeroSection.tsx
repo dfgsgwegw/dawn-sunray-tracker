@@ -1,4 +1,4 @@
-import { Search, ExternalLink } from "lucide-react";
+import { Search, ExternalLink, Trophy } from "lucide-react";
 import { SiX } from "react-icons/si";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,9 +11,15 @@ interface HeroSectionProps {
   searchValue: string;
   onSearchChange: (value: string) => void;
   totalNFTs?: number;
+  onOpenWeeklyWinners?: () => void;
 }
 
-export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 57 }: HeroSectionProps) {
+export default function HeroSection({ 
+  searchValue, 
+  onSearchChange, 
+  totalNFTs = 57,
+  onOpenWeeklyWinners
+}: HeroSectionProps) {
   return (
     <div className="relative min-h-[400px] md:min-h-[500px] flex items-center justify-center overflow-hidden">
       <div 
@@ -44,9 +50,20 @@ export default function HeroSection({ searchValue, onSearchChange, totalNFTs = 5
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button
+            size="lg"
+            className="bg-yellow-500 text-yellow-950 hover:bg-yellow-400 text-lg font-bold shadow-lg shadow-yellow-500/20 group h-14"
+            onClick={onOpenWeeklyWinners}
+            data-testid="button-weekly-winners"
+          >
+            <Trophy className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" />
+            <span>View Weekly Winners</span>
+          </Button>
+
+          <Button
             asChild
             size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg font-bold shadow-lg"
+            variant="secondary"
+            className="text-lg font-bold shadow-lg h-14"
             data-testid="button-nft-marketplace"
           >
             <a
