@@ -2,7 +2,7 @@ import Papa from 'papaparse';
 
 const GOOGLE_SHEET_ID = "1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s";
 const MAIN_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv`;
-const WEEKLY_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=all%20sunrays`; 
+const WEEKLY_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&gid=0`; 
 
 export interface LeaderboardEntry {
   username: string;
@@ -39,36 +39,19 @@ export async function fetchLeaderboardData(): Promise<LeaderboardEntry[]> {
 }
 
 export async function fetchWeeklyWinners(): Promise<WeeklyWinner[]> {
-  const response = await fetch(WEEKLY_SHEET_URL);
-  if (!response.ok) return [];
-  const csvText = await response.text();
+  const data = await parseCSV(WEEKLY_SHEET_URL);
   
-  const result = Papa.parse(csvText, {
-    header: false, // We'll handle headers manually to find the "last date"
-    skipEmptyLines: true,
-  });
+  if (data.length === 0) return [];
 
-  if (result.data.length < 2) return [];
-
-  const headers = result.data[0] as string[];
-  const rows = result.data.slice(1) as string[][];
-
-  // Find the last column that has data in it (last date)
-  // We'll skip the first two columns which are usually "Discord Name" and "Total" or similar
-  let lastDataColumnIndex = headers.length - 1;
-  while (lastDataColumnIndex > 1) {
-    const columnHasData = rows.some(row => row[lastDataColumnIndex]?.trim() !== "");
-    if (columnHasData) break;
-    lastDataColumnIndex--;
-  }
-
-  const lastDate = headers[lastDataColumnIndex] || "Latest Update";
+  // Group by date to find the last date
+  const lastDate = data[data.length - 1]?.["Date"] || "";
   
-  const winners: WeeklyWinner[] = rows
+  const winners: WeeklyWinner[] = data
+    .filter(row => row["Date"] === lastDate)
     .map((row) => ({
-      username: row[0]?.trim() || "",
-      sunrays: parseInt(row[lastDataColumnIndex], 10) || 0,
-      eventName: lastDate,
+      username: (row["Discord Name"] || row["username"])?.trim() || "",
+      sunrays: parseInt(row["Sun Rays"] || row["sunrays"], 10) || 0,
+      eventName: row["Notes"]?.trim() || row["Type"]?.trim() || "Weekly Event",
       date: lastDate
     }))
     .filter((w) => w.username && w.sunrays > 0)
