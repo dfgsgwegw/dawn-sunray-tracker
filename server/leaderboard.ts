@@ -12,8 +12,9 @@ export interface LeaderboardEntry {
 export interface WeeklyWinner {
   username: string;
   sunrays: number;
-  eventName: string;
+  eventName: string; // This will map to "Type" from sheet
   date?: string;
+  ceremony?: string; // This will map to "Notes" or similar
 }
 
 async function parseCSV(url: string): Promise<any[]> {
@@ -43,7 +44,7 @@ export async function fetchWeeklyWinners(): Promise<WeeklyWinner[]> {
   
   if (data.length === 0) return [];
 
-  // Group by date to find the last date
+  // Find the last date present in the "Date" column
   const lastDate = data[data.length - 1]?.["Date"] || "";
   
   const winners: WeeklyWinner[] = data
@@ -51,7 +52,8 @@ export async function fetchWeeklyWinners(): Promise<WeeklyWinner[]> {
     .map((row) => ({
       username: (row["Discord Name"] || row["username"])?.trim() || "",
       sunrays: parseInt(row["Sun Rays"] || row["sunrays"], 10) || 0,
-      eventName: row["Notes"]?.trim() || row["Type"]?.trim() || "Weekly Event",
+      eventName: row["Type"]?.trim() || "Other", // Use "Type" for categorization
+      ceremony: row["Notes"]?.trim() || "", // Use "Notes" for ceremony title
       date: lastDate
     }))
     .filter((w) => w.username && w.sunrays > 0)
