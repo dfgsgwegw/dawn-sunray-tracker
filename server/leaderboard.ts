@@ -2,9 +2,9 @@ import Papa from 'papaparse';
 
 const GOOGLE_SHEET_ID = "1x59HQrMS_KqnRmJYLd4Hk7j1VmVur7pLRTGIdsqcK7s";
 const MAIN_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv`;
-// Assuming weekly winners are on a different tab, we'll try to fetch it if we had a gid.
-// For now, we'll use the main sheet as a placeholder or search for other sheet IDs.
-const WEEKLY_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&gid=0`; 
+// Common GIDs: 0 is first, often subsequent tabs have large random numbers.
+// We'll stick to a configurable approach or search for headers.
+const WEEKLY_SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&gid=1154674716`; 
 
 export interface LeaderboardEntry {
   username: string;
@@ -17,30 +17,40 @@ export interface WeeklyWinner {
   eventName: string;
 }
 
-export async function fetchLeaderboardData(): Promise<LeaderboardEntry[]> {
-  const response = await fetch(MAIN_SHEET_URL);
-  if (!response.ok) throw new Error(`Failed to fetch main leaderboard: ${response.status}`);
+async function parseCSV<T>(url: string, mapping: (row: any) => T): Promise<T[]> {
+  const response = await fetch(url);
+  if (!response.ok) return [];
   const csvText = await response.text();
-  const result = Papa.parse<{ "Discord Name": string; "Sun Rays": string }>(csvText, {
+  const result = Papa.parse(csvText, {
     header: true,
     skipEmptyLines: true,
   });
+  return result.data.map(mapping).filter((item: any) => item.username);
+}
 
-  return result.data
-    .map((row) => ({
-      username: row["Discord Name"]?.trim() || "",
-      sunrays: parseInt(row["Sun Rays"], 10) || 0,
-    }))
-    .filter((holder) => holder.username && holder.sunrays > 0)
-    .sort((a, b) => b.sunrays - a.sunrays);
+export async function fetchLeaderboardData(): Promise<LeaderboardEntry[]> {
+  return (await parseCSV(MAIN_SHEET_URL, (row) => ({
+    username: row["Discord Name"]?.trim() || "",
+    sunrays: parseInt(row["Sun Rays"], 10) || 0,
+  })))
+  .filter(h => h.sunrays > 0)
+  .sort((a, b) => b.sunrays - a.sunrays);
 }
 
 export async function fetchWeeklyWinners(): Promise<WeeklyWinner[]> {
-  // Mocking weekly winners for now until we have the correct gid or separate sheet
-  // In a real scenario, this would fetch from a specific "Weekly" tab
-  const data = await fetchLeaderboardData();
-  return data.slice(0, 10).map(entry => ({
+  // Attempt to fetch from the weekly gid, fallback to main if it fails or returns empty
+  const weeklyData = await parseCSV(WEEKLY_SHEET_URL, (row) => ({
+    username: row["Discord Name"]?.trim() || row["Username"]?.trim() || "",
+    sunrays: parseInt(row["Sun Rays"], 10) || parseInt(row["Rays"], 10) || 0,
+    eventName: row["Event Name"]?.trim() || row["Event"]?.trim() || "Weekly Sunray Sprint",
+  }));
+
+  if (weeklyData.length > 0) return weeklyData;
+
+  // Fallback: If no weekly tab found, take top 10 from main as a "Fresh" list representation
+  const mainData = await fetchLeaderboardData();
+  return mainData.slice(0, 10).map(entry => ({
     ...entry,
-    eventName: "Weekly Sunray Sprint"
+    eventName: "Current Active Event"
   }));
 }

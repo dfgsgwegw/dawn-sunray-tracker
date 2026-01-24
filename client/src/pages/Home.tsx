@@ -7,6 +7,7 @@ import LeaderboardList from "@/components/LeaderboardList";
 import UpdateIndicator from "@/components/UpdateIndicator";
 import TopPodium from "@/components/TopPodium";
 import SearchResult from "@/components/SearchResult";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 import trailblazerBadge from "@assets/trailblazer_optimized.png";
 import beaconBadge from "@assets/beacon_optimized.png";
 import architectBadge from "@assets/architect_optimized.png";
@@ -125,6 +126,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="fixed top-4 right-4 z-50 md:hidden">
+        <SidebarTrigger className="bg-background/80 backdrop-blur-sm border shadow-sm" />
+      </div>
       <HeroSection searchValue={searchValue} onSearchChange={setSearchValue} totalNFTs={totalNFTs} />
       
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
