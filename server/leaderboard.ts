@@ -53,7 +53,7 @@ export async function fetchWeeklyWinners(): Promise<WeeklyWinner[]> {
       username: (row["Discord Name"] || row["username"])?.trim() || "",
       sunrays: parseInt(row["Sun Rays"] || row["sunrays"], 10) || 0,
       eventName: row["Type"]?.trim() || "Other", // Use "Type" for categorization
-      ceremony: row["Notes"]?.trim() || "", // Use "Notes" for ceremony title
+      ceremony: (row["Notes"] || "").split(" — ")[0].split("—")[0].trim(), // Remove everything after dash
       date: lastDate
     }))
     .filter((w) => w.username && w.sunrays > 0)

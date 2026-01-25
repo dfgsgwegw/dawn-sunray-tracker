@@ -54,8 +54,8 @@ export default function WeeklyWinners() {
   }, [groupedWinners, search]);
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white pb-20">
-      <div className="bg-[#0f172a] border-b border-primary/30 py-12 md:py-16 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
+    <div className="min-h-screen bg-[#0f172a] text-white pb-20 no-replit-branding">
+      <div className="bg-[#020617] border-b border-primary/30 py-12 md:py-16 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(var(--primary-rgb),0.1),transparent)] pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <Link href="/">
@@ -111,38 +111,38 @@ export default function WeeklyWinners() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 relative z-10">
                   <div className="space-y-2">
                     <div className="flex items-center gap-4">
-                      <div className="h-8 w-2 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.6)]" />
-                      <h2 className="text-2xl md:text-3xl font-black text-white font-[family-name:var(--font-display)] tracking-tighter drop-shadow-lg uppercase">
+                      <div className="h-6 w-1.5 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.6)]" />
+                      <h2 className="text-xl md:text-2xl font-black text-white font-[family-name:var(--font-display)] tracking-tighter drop-shadow-lg uppercase">
                         {type}
                       </h2>
                     </div>
                   </div>
-                  <Badge className="bg-yellow-500 text-yellow-950 hover:bg-yellow-400 font-black px-4 py-1.5 text-sm rounded-xl shadow-[0_10px_25px_rgba(234,179,8,0.2)] border-none">
+                  <Badge className="bg-yellow-500 text-yellow-950 hover:bg-yellow-400 font-black px-3 py-1 text-xs rounded-lg shadow-[0_10px_25px_rgba(234,179,8,0.2)] border-none">
                     {typeWinners.length} WINNERS
                   </Badge>
                 </div>
                 
-                <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                   {typeWinners.map((winner, idx) => (
-                    <Card key={`${winner.username}-${idx}`} className="relative overflow-hidden transition-all duration-300 group/card bg-[#1e293b]/40 border-2 border-white/5 hover:border-primary/40 shadow-lg hover:shadow-2xl hover:-translate-y-1 rounded-2xl active:scale-95">
-                      <div className="absolute top-0 left-0 w-1.5 h-full bg-primary/20 group-hover/card:bg-primary transition-colors" />
-                      <CardContent className="p-6">
-                        <div className="flex items-center justify-between gap-4">
+                    <Card key={`${winner.username}-${idx}`} className="relative overflow-hidden transition-all duration-300 group/card bg-[#1e293b]/40 border border-white/5 hover:border-primary/40 shadow-lg hover:shadow-2xl hover:-translate-y-0.5 rounded-xl active:scale-[0.98]">
+                      <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover/card:bg-primary transition-colors" />
+                      <CardContent className="p-4 md:p-5">
+                        <div className="flex items-center justify-between gap-3">
                           <div className="flex-1 min-w-0">
-                            <h3 className="text-lg font-bold text-white group-hover/card:text-primary transition-colors truncate tracking-tight">
+                            <h3 className="text-base font-bold text-white group-hover/card:text-primary transition-colors truncate tracking-tight">
                               {winner.username}
                             </h3>
-                            <div className="inline-flex items-center mt-1 text-[10px] uppercase tracking-widest text-white/40 font-black">
+                            <div className="inline-flex items-center mt-0.5 text-[9px] uppercase tracking-widest text-white/40 font-black">
                               Verified Winner
                             </div>
                           </div>
-                          <div className="flex items-center gap-3 shrink-0">
+                          <div className="flex items-center gap-2 shrink-0">
                             <div className="text-right">
-                              <div className="text-2xl font-black text-primary drop-shadow-[0_0_15px_rgba(var(--primary-rgb),0.3)]">+{winner.sunrays}</div>
-                              <div className="text-[8px] text-white/30 uppercase tracking-[0.3em] font-black leading-none">Rays</div>
+                              <div className="text-xl font-black text-primary drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.3)]">+{winner.sunrays}</div>
+                              <div className="text-[7px] text-white/30 uppercase tracking-[0.2em] font-black leading-none">Rays</div>
                             </div>
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover/card:border-primary/40 transition-all">
-                              <Trophy className="w-5 h-5 text-primary/70 group-hover/card:text-primary transition-colors" />
+                            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover/card:border-primary/40 transition-all">
+                              <Trophy className="w-4 h-4 text-primary/70 group-hover/card:text-primary transition-colors" />
                             </div>
                           </div>
                         </div>

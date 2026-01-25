@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+.no-replit-branding + [style*="position: fixed"][style*="bottom: 0"],
+.no-replit-branding + [style*="position: fixed"][style*="bottom: 0px"],
+iframe[src*="replit.com/repls"],
+#replit-badge,
+.replit-badge {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
